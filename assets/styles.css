@@ -1,0 +1,255 @@
+/* ============================================================
+   wordstat-toolkit — лендинг. Чистый статик, без фреймворков.
+   Дизайн-система — брендбук Малова (тёмная самурайско-пиксельная).
+   ============================================================ */
+
+/* ── Шрифты (самохост, latin+cyrillic) ── */
+@font-face { font-family: "Noto Serif"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/noto-serif-v33-cyrillic_latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/noto-serif-v33-cyrillic_latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/manrope-v20-cyrillic_latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("fonts/manrope-v20-cyrillic_latin-500.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/manrope-v20-cyrillic_latin-700.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/jetbrains-mono-v24-cyrillic_latin-regular.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("fonts/jetbrains-mono-v24-cyrillic_latin-700.woff2") format("woff2"); }
+@font-face { font-family: "Press Start 2P"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/press-start-2p-v16-cyrillic_latin-regular.woff2") format("woff2"); }
+
+/* ── Токены ── */
+:root {
+  --kuro: #0a0a0a; --sumi: #1a1a1a; --hai: #2a2a2a;
+  --kinzoku: #c9a84c; --do: #b87333; --kogane: #e8c547;
+  --shiroi: #f0e6d2; --kasumi: #8a8278; --chi: #8b2500;
+  --serif: "Noto Serif", Georgia, serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "JetBrains Mono", monospace;
+  --pixel: "Press Start 2P", "JetBrains Mono", monospace;
+  --maxw: 1200px;
+  color-scheme: dark;
+}
+
+/* ── База ── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--kuro); color: var(--shiroi);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--kinzoku); text-decoration: none; }
+::selection { background: var(--kinzoku); color: var(--kuro); }
+:focus-visible { outline: 2px solid var(--kinzoku); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--kuro); }
+::-webkit-scrollbar-thumb { background: var(--hai); border: 2px solid var(--kuro); }
+::-webkit-scrollbar-thumb:hover { background: var(--do); }
+
+/* ── Утилиты ── */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 16px; }
+.section { padding: 64px 0; position: relative; overflow: hidden; }
+.bg-sumi { background: var(--sumi); }
+.pixel-grid {
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.tag {
+  font-family: var(--pixel); font-size: 10px; letter-spacing: .15em;
+  text-transform: uppercase; color: var(--do); display: inline-block;
+}
+.s-head { margin-top: 16px; max-width: 56rem;
+  font-family: var(--serif); font-weight: 700; color: var(--shiroi);
+  font-size: clamp(28px, 5vw, 48px); line-height: 1.15; }
+.lead { margin-top: 24px; max-width: 48rem; font-size: clamp(16px, 2.2vw, 18px); line-height: 1.7; }
+.muted { color: var(--kasumi); }
+.kanji {
+  position: absolute; font-family: var(--serif); line-height: 1;
+  color: rgba(201,168,76,.05); pointer-events: none; user-select: none; z-index: 0;
+  display: none;
+}
+@media (min-width: 768px) { .kanji { display: block; } }
+.section > .container { position: relative; z-index: 1; }
+
+/* ── Появление при скролле ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease-out, transform .6s ease-out; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ── Шапка ── */
+.header { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.95);
+  backdrop-filter: blur(6px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.header.scrolled { border-bottom-color: var(--hai); }
+.header-row { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--kinzoku); }
+.logo-mark span { width: 8px; height: 8px; background: var(--kinzoku); }
+.logo-text { font-family: var(--mono); font-size: 15px; color: var(--shiroi); }
+.logo-text b { color: var(--kinzoku); font-weight: 400; }
+.nav-desktop { display: none; align-items: center; gap: 32px; }
+.nav-desktop a { font-family: var(--mono); font-size: 13px; color: var(--kasumi); transition: color .2s; }
+.nav-desktop a:hover { color: var(--kinzoku); }
+.burger { display: flex; flex-direction: column; gap: 5px; width: 36px; height: 36px;
+  align-items: center; justify-content: center; background: none; border: 0; cursor: pointer; }
+.burger span { width: 20px; height: 2px; background: var(--kinzoku); transition: transform .2s, opacity .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-mobile { display: none; flex-direction: column; border-top: 1px solid var(--hai); background: var(--kuro); padding: 8px 0; }
+.nav-mobile.open { display: flex; }
+.nav-mobile a { padding: 14px 0; font-family: var(--mono); font-size: 14px; color: var(--kasumi);
+  border-bottom: 1px solid rgba(42,42,42,.6); transition: color .2s; }
+.nav-mobile a:hover { color: var(--kinzoku); }
+
+/* ── Кнопки ── */
+.btn { display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .1em;
+  padding: 14px 24px; border: 2px solid; transition: background-color .2s, color .2s, border-color .2s; cursor: pointer; }
+.btn-primary { border-color: var(--kinzoku); color: var(--kinzoku); background: transparent; }
+.btn-primary:hover { background: var(--kinzoku); color: var(--kuro); }
+.btn-secondary { border-color: var(--hai); color: var(--kasumi); background: transparent; }
+.btn-secondary:hover { border-color: var(--shiroi); color: var(--shiroi); }
+.btn-ghost { /* шапка GitHub */ padding: 8px 16px; font-size: 12px; border-width: 2px;
+  border-color: var(--kinzoku); color: var(--kinzoku); }
+.btn-ghost:hover { background: var(--kinzoku); color: var(--kuro); }
+.cta-row { display: flex; flex-direction: column; gap: 16px; margin-top: 36px; }
+
+/* ── Hero ── */
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; align-items: center; padding: 80px 0; }
+.hero h1 { font-family: var(--serif); font-weight: 700; color: var(--kinzoku);
+  font-size: clamp(36px, 6.5vw, 60px); line-height: 1.1; margin-top: 20px; }
+.hero .lead { color: var(--shiroi); }
+.hero-badges { margin-top: 0; }
+
+/* Терминал-мокап */
+.terminal { border: 1px solid var(--hai); background: var(--sumi); }
+.terminal-bar { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--hai); padding: 12px 16px; }
+.dot { width: 10px; height: 10px; background: var(--hai); }
+.dot.amber { background: var(--do); }
+.terminal-title { margin-left: 8px; font-family: var(--mono); font-size: 11px; color: var(--kasumi); }
+.terminal-body { padding: 20px; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; }
+.terminal-body p { margin-bottom: 12px; color: var(--shiroi); }
+.terminal-body .c-prompt { color: var(--kinzoku); }
+.terminal-body .c-tool { color: var(--do); }
+.terminal-body .c-val { color: var(--kogane); }
+.terminal-body .c-muted { color: var(--kasumi); }
+.terminal-body .indent { padding-left: 12px; }
+
+/* ── Сетки и карточки ── */
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.cards-3 { margin-top: 48px; }
+.card { background: var(--sumi); border: 1px solid var(--hai); padding: 28px; height: 100%; }
+.card.on-kuro { background: var(--kuro); }
+.card-num { font-family: var(--mono); font-size: 12px; color: var(--do); }
+.card h3 { font-family: var(--serif); font-weight: 700; color: var(--shiroi); margin-top: 12px; font-size: 20px; }
+.card p { color: var(--kasumi); margin-top: 8px; font-size: 14px; line-height: 1.6; }
+.card.cap { transition: border-color .3s; }
+.card.cap:hover { border-color: var(--kinzoku); }
+.card.cap svg { color: var(--kinzoku); }
+.card.cap h3 { font-size: 18px; }
+
+/* Узлы «что это» со стрелками */
+.nodes { margin-top: 48px; }
+.node { position: relative; }
+.node .arrow { display: none; }
+
+/* Чипы зон */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.chip { border: 1px solid var(--hai); padding: 8px 16px; font-family: var(--mono); font-size: 12px;
+  color: var(--kasumi); transition: border-color .2s, color .2s; }
+.chip:hover { border-color: var(--do); color: var(--shiroi); }
+
+/* Метод — шаги */
+.steps { margin-top: 48px; display: grid; grid-template-columns: 1fr; gap: 1px;
+  border: 1px solid var(--hai); background: var(--hai); }
+.step { background: var(--sumi); padding: 28px; }
+.step-num { font-family: var(--serif); font-size: 48px; color: rgba(201,168,76,.3); line-height: 1; }
+.step h3 { font-family: var(--serif); font-weight: 700; color: var(--shiroi); margin-top: 12px; font-size: 18px; }
+.step p { color: var(--kasumi); margin-top: 8px; font-size: 14px; line-height: 1.6; }
+
+/* Установка — код-блоки */
+.code-cols { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+.code { border: 1px solid var(--hai); background: var(--kuro); }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--hai); padding: 10px 16px; }
+.code-label { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--do); }
+.copy-btn { background: none; border: 0; cursor: pointer; font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: .1em; color: var(--kasumi); transition: color .2s; }
+.copy-btn:hover { color: var(--kinzoku); }
+.code pre { overflow-x: auto; padding: 16px; }
+.code code { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; color: var(--shiroi); white-space: pre; }
+
+/* Сценарии */
+.rows { margin-top: 40px; border: 1px solid var(--hai); }
+.row { padding: 24px; }
+.row + .row { border-top: 1px solid var(--hai); }
+.row .q { color: var(--shiroi); font-size: 15px; }
+.row .q .c-prompt { color: var(--do); margin-right: 8px; font-family: var(--mono); }
+.row .a { color: var(--kasumi); font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.row .sep { display: none; color: var(--kinzoku); font-family: var(--mono); }
+
+/* Финальный CTA */
+.final { text-align: center; padding: 80px 0; }
+.final .s-head, .final h2 { margin-left: auto; margin-right: auto; color: var(--kinzoku); }
+.final h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(36px, 6.5vw, 60px); line-height: 1.15; margin-top: 20px; max-width: 48rem; }
+.final .lead { margin-left: auto; margin-right: auto; color: var(--shiroi); }
+.final .cta-row { justify-content: center; align-items: center; }
+.final-note { margin-top: 24px; font-family: var(--mono); font-size: 13px; color: var(--kasumi); }
+.final-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+/* ── Подвал ── */
+.footer { border-top: 1px solid var(--hai); background: var(--kuro); }
+.footer-inner { padding: 56px 0; display: flex; flex-direction: column; gap: 40px; }
+.footer-about { max-width: 24rem; }
+.footer-about p { color: var(--kasumi); font-size: 14px; line-height: 1.6; margin-top: 16px; }
+.footer-about .tech { font-family: var(--mono); font-size: 12px; margin-top: 12px; }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.footer-col { display: flex; flex-direction: column; gap: 12px; }
+.footer-col .tag { color: var(--do); }
+.footer-col a { color: var(--kasumi); font-size: 14px; transition: color .2s; }
+.footer-col a:hover { color: var(--kinzoku); }
+.footer-bottom { border-top: 1px solid var(--hai); padding: 24px 0; }
+.footer-bottom p { font-family: var(--mono); font-size: 12px; color: var(--kasumi); }
+
+/* ── Адаптив ── */
+@media (min-width: 640px) {
+  .container { padding: 0 24px; }
+  .cta-row { flex-direction: row; }
+  .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .grid.cols-3 { grid-template-columns: 1fr 1fr; }
+  .footer-cols { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (min-width: 768px) {
+  .section { padding: 80px 0; }
+  .nav-desktop { display: flex; }
+  .burger { display: none; }
+  .nav-mobile { display: none !important; }
+  .nodes { grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .node .arrow { display: block; position: absolute; right: -16px; top: 50%; transform: translateY(-50%);
+    font-family: var(--mono); font-size: 24px; color: var(--do); }
+  .steps { grid-template-columns: 1fr 1fr 1fr; }
+  .row { display: grid; grid-template-columns: 1fr auto 1.2fr; align-items: center; gap: 24px; }
+  .row .a { margin-top: 0; }
+  .row .sep { display: block; }
+}
+@media (min-width: 1024px) {
+  .container { padding: 0 32px; }
+  .section { padding: 96px 0; }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 32px; padding: 112px 0; }
+  .grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .code-cols { grid-template-columns: 1fr 1fr 1fr; }
+  .gap-lg { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>wordstat-toolkit — анализ поискового спроса через Яндекс Вордстат для ИИ-агента</title>
+  <meta name="description" content="Бесплатный инструмент сбора семантики: частотность, динамика, регионы, детектор-фантом. Локальный MCP-сервер для Claude Code, Claude Desktop и ChatGPT Codex." />
+  <meta name="keywords" content="вордстат, семантическое ядро, ключевые слова для сайта, подбор ключевых слов, частотность запросов, анализ поисковых запросов, сбор семантики, MCP сервер, wordstat api" />
+  <meta name="author" content="Никита Малов" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/noto-serif-v33-cyrillic_latin-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope-v20-cyrillic_latin-regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:title" content="wordstat-toolkit — поисковый спрос Яндекса в руках ИИ-агента" />
+  <meta property="og:description" content="Частотность, динамика, регионы, детектор-фантом и живой язык рынка. Ставится одной командой в Claude Code, Claude Desktop, ChatGPT Codex." />
+  <meta property="og:site_name" content="wordstat-toolkit" />
+</head>
+<body>
+  <!-- ШАПКА -->
+  <header class="header" id="top">
+    <div class="container header-row">
+      <a class="logo" href="#hero" aria-label="wordstat-toolkit, в начало">
+        <span class="logo-mark" aria-hidden="true"><span></span></span>
+        <span class="logo-text">wordstat<b>-toolkit</b></span>
+      </a>
+      <nav class="nav-desktop" aria-label="Основная навигация">
+        <a href="#capabilities">Возможности</a>
+        <a href="#method">Метод</a>
+        <a href="#install">Установка</a>
+        <a href="#scenarios">Сценарии</a>
+        <a class="btn btn-ghost" href="https://github.com/malovnik/wordstat-toolkit" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-mobile" id="mobile-nav" aria-label="Основная навигация">
+      <div class="container" style="display:flex;flex-direction:column">
+        <a href="#capabilities">Возможности</a>
+        <a href="#method">Метод</a>
+        <a href="#install">Установка</a>
+        <a href="#scenarios">Сценарии</a>
+        <a href="https://github.com/malovnik/wordstat-toolkit" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="section hero pixel-grid" id="hero" style="padding:0">
+      <span class="kanji" aria-hidden="true" style="right:-4%;top:50%;transform:translateY(-50%);font-size:min(420px,40vw)">侍</span>
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="tag">// СПРОС</span>
+          <h1>Реальный спрос рынка — прямо в Claude и ChatGPT</h1>
+          <div class="lead">
+            <p>Проси ассистента человеческим языком — он сам идёт в Яндекс Вордстат и приносит частотность, динамику, регионы и живые формулировки рынка.</p>
+            <p style="margin-top:16px">Локальный MCP-сервер плюс плагин для Claude Code. 14 тулов. Установка одной командой uvx.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/malovnik/wordstat-toolkit" target="_blank" rel="noopener">Забрать инструмент на GitHub</a>
+            <a class="btn btn-secondary" href="#install">Установить за минуту ↓</a>
+          </div>
+        </div>
+        <div class="reveal terminal" role="img" aria-label="Пример диалога с ассистентом: сбор спроса по теме семантическое ядро">
+          <div class="terminal-bar"><span class="dot"></span><span class="dot"></span><span class="dot amber"></span><span class="terminal-title">claude — wordstat</span></div>
+          <div class="terminal-body" aria-hidden="true">
+            <p class="c-muted"><span class="c-prompt">›</span> собери спрос по теме «семантическое ядро»</p>
+            <p><span class="c-tool">getTop</span> → totalCount <span class="c-val">5179</span></p>
+            <p><span class="c-tool">measure_three_frequencies</span></p>
+            <p class="indent c-muted">broad 5179 · quoted 1052 · exact 681</p>
+            <p class="indent">вердикт: <span class="c-prompt">живой</span></p>
+            <p class="c-muted"><span class="c-prompt">›</span> <span class="c-prompt">▋</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЧТО ЭТО -->
+    <section class="section bg-sumi" id="what-is-it">
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// ФОРМАТ</span>
+          <h2 class="s-head">Это инструмент внутри твоего AI-ассистента</h2>
+          <div class="lead">
+            <p>wordstat-toolkit живёт прямо в Claude Code, Claude Desktop и ChatGPT Codex. Ты формулируешь задачу словами — ассистент сам дёргает нужные тулы и возвращает данные о спросе.</p>
+            <p style="margin-top:16px">Три узла, одна команда: AI-ассистент → локальный MCP-сервер wordstat-toolkit → Яндекс Вордстат через Yandex Cloud Search API v2. Сервер крутится у тебя на машине, данные приходят чистыми. Спрос разворачивается прямо в разговоре: спросил словами — получил частотность, динамику и регионы в ответе.</p>
+          </div>
+        </div>
+        <div class="grid cols-3 nodes reveal">
+          <div class="node"><div class="card on-kuro"><span class="card-num">01</span><h3>Твой AI-ассистент</h3><p>Claude Code, Claude Desktop или ChatGPT Codex — там, где ты уже работаешь.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+          <div class="node"><div class="card on-kuro"><span class="card-num">02</span><h3>Локальный MCP-сервер</h3><p>wordstat-toolkit запускается на твоей машине и держит 14 тулов наготове.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+          <div class="node"><div class="card on-kuro"><span class="card-num">03</span><h3>Яндекс Вордстат</h3><p>Прямой канал через Yandex Cloud Search API v2 — официальные цифры спроса.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВОЗМОЖНОСТИ -->
+    <section class="section pixel-grid" id="capabilities">
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// ВОЗМОЖНОСТИ</span>
+          <h2 class="s-head">14 тулов под весь поисковый спрос</h2>
+          <p class="lead muted">Полный конвейер от первого seed до готового ядра. Каждый тул берёт свой участок работы, и вместе они закрывают разведку спроса целиком.</p>
+        </div>
+        <div class="grid cols-3 gap-lg cards-3 reveal">
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="13" width="4" height="8"/><rect x="10" y="8" width="4" height="13"/><rect x="17" y="3" width="4" height="18"/></svg><h3>getTop — частотность</h3><p>Топ запросов по теме с реальными числами показов.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><polyline points="3,17 9,11 13,15 21,5"/><polyline points="16,5 21,5 21,10"/></svg><h3>getDynamics — динамика и сезонность</h3><p>Видишь, в какие месяцы спрос растёт, и планируешь запуск на рост.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="3" width="16" height="14"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="12" y1="3" x2="12" y2="17"/><line x1="10" y1="17" x2="10" y2="21"/><line x1="14" y1="17" x2="14" y2="21"/><line x1="7" y1="21" x2="17" y2="21"/></svg><h3>getRegionsDistribution — регионы</h3><p>География спроса: где тема горячая, где набирает обороты.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="9" width="2" height="2" fill="currentColor" stroke="none"/><rect x="14" y="9" width="2" height="2" fill="currentColor" stroke="none"/><polyline points="4,20 7,17 10,20 13,17 16,20 19,17 20,18"/></svg><h3>measure_three_frequencies — детектор-фантом</h3><p>Broad, quoted и exact частотность плюс вердикт. Отделяет живые head-термины от фраз с раздутым broad.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><polygon points="12,3 14,10 21,12 14,14 12,21 10,14 3,12 10,10"/></svg><h3>collect_search_suggestions — живой язык</h3><p>Сбор реальных формулировок из autosuggest Яндекса и YouTube — словами рынка.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><polyline points="8,4 4,4 4,20 8,20"/><polyline points="16,4 20,4 20,20 16,20"/><line x1="11" y1="9" x2="13" y2="9"/><line x1="11" y1="13" x2="13" y2="13"/></svg><h3>Билдер операторных фраз</h3><p>Собирает фразы с операторами Вордстата под точный замер спроса.</p></article>
+          <article class="card cap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" shape-rendering="crispEdges" aria-hidden="true"><polygon points="12,3 20,6 20,12 12,21 4,12 4,6"/><polyline points="8,12 11,15 16,8"/></svg><h3>env-health</h3><p>Проверяет доступ и окружение одной командой — старт всегда чистый.</p></article>
+        </div>
+        <div class="chips reveal">
+          <span class="chip">SEO-семантика</span>
+          <span class="chip">Контент и YouTube</span>
+          <span class="chip">Реклама в Директе и РСЯ</span>
+          <span class="chip">Карточки e-commerce</span>
+          <span class="chip">Сезонность и тренды</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- МЕТОД -->
+    <section class="section bg-sumi" id="method">
+      <span class="kanji" aria-hidden="true" style="left:-4%;bottom:0;font-size:min(360px,36vw);color:rgba(240,230,210,.03)">道</span>
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// МЕТОД</span>
+          <h2 class="s-head">Метод реального языка рынка</h2>
+          <div class="lead">
+            <p>Рынок ищет симптомом. Эксперт называет решением. Между этими языками лежит разрыв, и метод соединяет их по порядку.</p>
+            <p style="margin-top:16px">Сперва добываем язык рынка, потом проверяем его спросом, в конце оставляем живые head-термины. Так в ядро попадает только то, что люди действительно набирают в поиске.</p>
+            <p style="margin-top:16px">Киллер-фича — детектор фраз-фантомов. Фраза с broad 112 879 и exact 58 784 — живой спрос. Раздутый broad при тощем exact выдаёт фантом. Три частотности расставляют всё по местам.</p>
+          </div>
+        </div>
+        <div class="steps reveal">
+          <div class="step"><span class="step-num">1</span><h3>Добываем живой язык</h3><p>collect_search_suggestions вытягивает формулировки из autosuggest Яндекса и YouTube — как ищут люди.</p></div>
+          <div class="step"><span class="step-num">2</span><h3>Верифицируем спросом</h3><p>measure_three_frequencies замеряет broad, quoted и exact для каждой фразы.</p></div>
+          <div class="step"><span class="step-num">3</span><h3>Отсеиваем фантомы</h3><p>Детектор выносит вердикт и оставляет head-термины с настоящим спросом.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- УСТАНОВКА -->
+    <section class="section" id="install">
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// УСТАНОВКА</span>
+          <h2 class="s-head">Одна команда — и ты в деле</h2>
+          <p class="lead">Нужен Python с uvx и доступ к Yandex Cloud Search API. Выбери своего ассистента, скопируй команду, добавь пару строк конфига. Подробности по env — в README.</p>
+        </div>
+        <div class="code-cols reveal">
+          <div class="code">
+            <div class="code-head"><span class="code-label">Claude Code</span><button class="copy-btn" type="button" data-copy="cc">Копировать</button></div>
+            <pre><code id="cc">claude mcp add --scope user --transport stdio wordstat \
+  -e WORDSTAT_API_KEY=&lt;ваш-ключ&gt; \
+  -e WORDSTAT_FOLDER_ID=&lt;ваш-folderId&gt; \
+  -- uvx --from "git+https://github.com/malovnik/wordstat-toolkit#subdirectory=server" wordstat-mcp</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="code-label">Claude Desktop · claude_desktop_config.json</span><button class="copy-btn" type="button" data-copy="cd">Копировать</button></div>
+            <pre><code id="cd">{
+  "mcpServers": {
+    "wordstat": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/malovnik/wordstat-toolkit#subdirectory=server", "wordstat-mcp"],
+      "env": {
+        "WORDSTAT_API_KEY": "&lt;ваш-ключ&gt;",
+        "WORDSTAT_FOLDER_ID": "&lt;ваш-folderId&gt;"
+      }
+    }
+  }
+}</code></pre>
+          </div>
+          <div class="code">
+            <div class="code-head"><span class="code-label">ChatGPT Codex · ~/.codex/config.toml</span><button class="copy-btn" type="button" data-copy="cx">Копировать</button></div>
+            <pre><code id="cx">[mcp_servers.wordstat]
+command = "uvx"
+args = ["--from", "git+https://github.com/malovnik/wordstat-toolkit#subdirectory=server", "wordstat-mcp"]
+env = { WORDSTAT_API_KEY = "&lt;ваш-ключ&gt;", WORDSTAT_FOLDER_ID = "&lt;ваш-folderId&gt;" }</code></pre>
+          </div>
+        </div>
+        <div class="cta-row reveal">
+          <a class="btn btn-secondary" href="https://github.com/malovnik/wordstat-toolkit#readme" target="_blank" rel="noopener">Открыть README на GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНАРИИ -->
+    <section class="section bg-sumi" id="scenarios">
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// СЦЕНАРИИ</span>
+          <h2 class="s-head">Скажи задачу — получи данные</h2>
+          <p class="lead muted">Пять рабочих диалогов. Слева — реплика ассистенту своими словами, справа — что вернёт инструмент.</p>
+        </div>
+        <div class="rows reveal">
+          <div class="row"><p class="q"><span class="c-prompt">›</span>«Собери семантику по теме «натяжные потолки» и отсей фантомы»</p><span class="sep" aria-hidden="true">→</span><p class="a">живые фразы с подтверждённым exact-спросом, готовые в кластеризацию.</p></div>
+          <div class="row"><p class="q"><span class="c-prompt">›</span>«Что реально ищут по нише фитнес дома»</p><span class="sep" aria-hidden="true">→</span><p class="a">формулировки из autosuggest YouTube и Яндекса с частотностью под сценарии роликов.</p></div>
+          <div class="row"><p class="q"><span class="c-prompt">›</span>«Дай операторные фразы и кандидатов в минус-слова по теме»</p><span class="sep" aria-hidden="true">→</span><p class="a">билдер фраз с операторами плюс замер спроса для точных кампаний.</p></div>
+          <div class="row"><p class="q"><span class="c-prompt">›</span>«Подбери живой язык для карточки товара»</p><span class="sep" aria-hidden="true">→</span><p class="a">реальные слова покупателей с частотностью под заголовки и описания.</p></div>
+          <div class="row"><p class="q"><span class="c-prompt">›</span>«Покажи динамику спроса на тему за год»</p><span class="sep" aria-hidden="true">→</span><p class="a">getDynamics с месячными пиками: видно, когда спрос растёт, и легко выбрать момент запуска.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- АВТОР -->
+    <section class="section pixel-grid" id="about-author">
+      <span class="kanji" aria-hidden="true" style="right:6%;top:10%;font-size:min(280px,30vw)">心</span>
+      <div class="container">
+        <div class="reveal">
+          <span class="tag">// АВТОР</span>
+          <h2 class="s-head">За инструментом стоит практик</h2>
+          <div class="lead" style="max-width:42rem">
+            <p>Никита Малов — предприниматель с 2007 года, маркетолог с 700+ клиентами, основатель сообщества «ИИ Первопроходцы».</p>
+            <p style="margin-top:16px">Этот инструмент вырос из ежедневной работы с реальным спросом, из сотен проектов, где язык рынка решал исход. Метод отработан на сотнях проектов и собран в код — берёшь готовый рабочий конвейер.</p>
+            <p style="margin-top:16px">Разборы ИИ-инструментов для бизнеса идут в Telegram-канале @malovkaif. Применяют их в Сообществе ИИ Первопроходцев — приходи смотреть, как это работает на живых задачах.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://t.me/malovkaif" target="_blank" rel="noopener">Telegram-канал @malovkaif</a>
+            <a class="btn btn-secondary" href="https://tochkaclub.nikexpert.ru/" target="_blank" rel="noopener">Сообщество ИИ Первопроходцев</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ФИНАЛЬНЫЙ CTA -->
+    <section class="section bg-sumi final" id="final-cta" style="border-top:1px solid var(--hai);padding:0">
+      <div class="container final reveal">
+        <span class="tag">// ДЕЙСТВИЕ</span>
+        <h2>Бери и применяй</h2>
+        <p class="lead">Инструмент открыт, команда установки — одна. Спрос рынка ждёт твоего первого запроса.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/malovnik/wordstat-toolkit" target="_blank" rel="noopener">Забрать на GitHub</a>
+        </div>
+        <p class="final-note">Смотреть разборы инструментов в Telegram @malovkaif</p>
+        <div class="final-badges">
+          <span class="chip">Бесплатно · полный доступ ко всем 14 тулам</span>
+          <span class="chip">Open Source · код твой, форкай и развивай</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-top" style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between">
+        <div class="footer-about">
+          <a class="logo" href="#top" aria-label="wordstat-toolkit, в начало">
+            <span class="logo-mark" aria-hidden="true"><span></span></span>
+            <span class="logo-text">wordstat<b>-toolkit</b></span>
+          </a>
+          <p>Анализ поискового спроса через Яндекс Вордстат прямо в твоём AI-ассистенте.</p>
+          <p class="tech muted">Powered by Yandex Cloud Search API v2</p>
+        </div>
+        <div class="footer-cols">
+          <nav class="footer-col" aria-label="Проект">
+            <span class="tag">// Проект</span>
+            <a href="https://github.com/malovnik/wordstat-toolkit" target="_blank" rel="noopener">Репозиторий</a>
+            <a href="https://github.com/malovnik/wordstat-toolkit#readme" target="_blank" rel="noopener">README</a>
+            <a href="https://github.com/malovnik/wordstat-toolkit/issues" target="_blank" rel="noopener">Issues</a>
+          </nav>
+          <nav class="footer-col" aria-label="Автор">
+            <span class="tag">// Автор</span>
+            <a href="https://t.me/malovkaif" target="_blank" rel="noopener">Telegram @malovkaif</a>
+            <a href="https://tochkaclub.nikexpert.ru/" target="_blank" rel="noopener">Сообщество ИИ Первопроходцев</a>
+          </nav>
+          <nav class="footer-col" aria-label="Разделы сайта">
+            <span class="tag">// Разделы</span>
+            <a href="#capabilities">Возможности</a>
+            <a href="#method">Метод</a>
+            <a href="#install">Установка</a>
+            <a href="#scenarios">Сценарии</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 Никита Малов · nikexpert · open source (MIT)</p></div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

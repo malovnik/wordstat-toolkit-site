@@ -2,29 +2,29 @@
 
 Презентационный сайт инструмента [wordstat-toolkit](https://github.com/malovnik/wordstat-toolkit) — анализ поискового спроса через Яндекс Вордстат прямо в ИИ-ассистенте (Claude Code, Claude Desktop, ChatGPT Codex).
 
-Тёмная самурайско-пиксельная эстетика, мобильная адаптация, статический экспорт.
+**Чистый статический сайт** — без сборки и зависимостей. Тёмная самурайско-пиксельная эстетика, мобильная адаптация, ~230 КБ на загрузку.
 
-## Стек
+## Состав
 
-- Next.js 16 (App Router, static export) · React 19 · TypeScript
-- Tailwind 4 (CSS-first `@theme`)
-- next/font: Noto Serif JP · Manrope · JetBrains Mono · Press Start 2P
+```
+index.html            — страница
+assets/styles.css      — стили (дизайн-система брендбука)
+assets/app.js          — бургер-меню, scroll-reveal, копирование команд (ваниль)
+assets/fonts/*.woff2    — самохост шрифтов (latin+cyrillic): Noto Serif, Manrope, JetBrains Mono, Press Start 2P
+assets/favicon.svg
+```
 
-## Разработка
+## Запуск локально
+
+Любой статический сервер, например:
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # статический экспорт в ./out
+python3 -m http.server 8000
+# открыть http://localhost:8000
 ```
 
 ## Деплой
 
-`npm run build` собирает статику в `out/` — её можно отдать с любого хостинга (Vercel, Netlify, GitHub Pages, Cloudflare Pages, S3 и т.д.).
-
-## Структура
-
-- `app/` — страница (`page.tsx`), макет, шрифты, токены (`globals.css`), контент (`content.ts`).
-- `components/` — Header, Footer, Reveal (scroll-анимация), CodeBlock, UI-примитивы и пиксельные иконки.
+Скопировать файлы на любой хостинг (шаред, CDN, GitHub Pages, S3). Пути относительные — сайт работает и в корне домена, и по подпути (например `tools.nikexpert.ru/wordstat`). Сервера/Node/сборки не требуется.
 
 Лицензия: MIT.
