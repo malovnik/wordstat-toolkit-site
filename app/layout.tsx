@@ -30,7 +30,7 @@ const pressStart = Press_Start_2P({
   display: "swap",
 });
 
-const SITE_URL = "https://wordstat-toolkit.ru";
+const SITE_URL = "https://tools.nikexpert.ru/wordstat";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

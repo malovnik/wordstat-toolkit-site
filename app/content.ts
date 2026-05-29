@@ -101,8 +101,8 @@ export const SECTIONS: Record<string, Section> = {
     id: "about-author",
     tag: "// АВТОР",
     heading: "За инструментом стоит практик",
-    body: "Никита Малов — предприниматель с 2007 года, маркетолог с 700+ клиентами, основатель сообщества «ИИ Первопроходцы».\n\nЭтот инструмент вырос из ежедневной работы с реальным спросом, из сотен проектов, где язык рынка решал исход. Метод отработан на сотнях проектов и собран в код — берёшь готовый рабочий конвейер.\n\nРазборы ИИ-инструментов для бизнеса идут в Telegram-канале @malovkaif. Применяют их в клубе «Точка» — приходи смотреть, как это работает на живых задачах.",
-    cta: { primary: "Telegram-канал @malovkaif", secondary: "Клуб «Точка»" },
+    body: "Никита Малов — предприниматель с 2007 года, маркетолог с 700+ клиентами, основатель сообщества «ИИ Первопроходцы».\n\nЭтот инструмент вырос из ежедневной работы с реальным спросом, из сотен проектов, где язык рынка решал исход. Метод отработан на сотнях проектов и собран в код — берёшь готовый рабочий конвейер.\n\nРазборы ИИ-инструментов для бизнеса идут в Telegram-канале @malovkaif. Применяют их в Сообществе ИИ Первопроходцев — приходи смотреть, как это работает на живых задачах.",
+    cta: { primary: "Telegram-канал @malovkaif", secondary: "Сообщество ИИ Первопроходцев" },
   },
   "final-cta": {
     id: "final-cta",
@@ -119,7 +119,7 @@ export const SECTIONS: Record<string, Section> = {
     id: "footer",
     tag: "// WORDSTAT-TOOLKIT",
     heading: "wordstat-toolkit",
-    body: "Анализ поискового спроса через Яндекс Вордстат прямо в твоём AI-ассистенте.\n\nGitHub: репозиторий · README · issues — https://github.com/malovnik/wordstat-toolkit\nЛицензия: open source.\nTelegram: @malovkaif (https://t.me/malovkaif) · Клуб «Точка»: https://tochkaclub.nikexpert.ru/\n\nВозможности · Метод · Установка · Сценарии · GitHub\n\nPowered by Yandex Cloud Search API v2\n© Никита Малов / nikexpert",
+    body: "Анализ поискового спроса через Яндекс Вордстат прямо в твоём AI-ассистенте.\n\nGitHub: репозиторий · README · issues — https://github.com/malovnik/wordstat-toolkit\nЛицензия: open source.\nTelegram: @malovkaif (https://t.me/malovkaif) · Сообщество ИИ Первопроходцев: https://tochkaclub.nikexpert.ru/\n\nВозможности · Метод · Установка · Сценарии · GitHub\n\nPowered by Yandex Cloud Search API v2\n© Никита Малов / nikexpert",
   },
 };
 

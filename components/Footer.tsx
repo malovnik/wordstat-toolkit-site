@@ -28,7 +28,7 @@ export function Footer() {
             ]} />
             <FooterCol title="// Автор" links={[
               { label: "Telegram @malovkaif", href: LINKS.telegram },
-              { label: "Клуб «Точка»", href: LINKS.club },
+              { label: "Сообщество ИИ Первопроходцев", href: LINKS.club },
             ]} />
             <nav aria-label="Разделы сайта" className="flex flex-col gap-3">
               <span className="font-pixel text-[9px] uppercase tracking-[0.15em] text-do">// Разделы</span>
